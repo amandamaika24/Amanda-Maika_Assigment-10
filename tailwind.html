@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS - Tailwind</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="bg-white text-black">
+
+    <!-- Nav -->
+    <nav class="bg-blue-400 md:bg-blue-500 xl:bg-blue-700 p-3">
+        <a href="indexday10.html" class="text-white mr-4">Home</a>
+        <a href="tailwind.html" class="text-white mr-4">Tailwind</a>
+        <a href="bootstrap.html" class="text-white mr-4">Bootstrap</a>
+    </nav>
+
+    <!-- Home Section -->
+    <div class="p-5">
+        <h1 class="text-xl font-bold">Map Transportasi</h1>
+        <p class="italic text-sm">Website untuk melihat rute Transportasi di DKI Jakarta</p>
+
+        <h2 class="font-bold mt-4 mb-1">Tentang</h2>
+        <p class="text-sm">
+            Website ini menampilkan informasi jaringan transportasi umum di DKI Jakarta,
+            mencakup Transjakarta, MRT, LRT, dan KRL.
+        </p>
+
+        <h2 class="font-bold mt-4 mb-2">Daftar Transportasi</h2>
+        <table class="border border-gray-400 text-sm">
+            <tr class="bg-gray-100">
+                <th class="border border-gray-400 px-2 py-1">No</th>
+                <th class="border border-gray-400 px-2 py-1">Kode</th>
+                <th class="border border-gray-400 px-2 py-1">Nama</th>
+                <th class="border border-gray-400 px-2 py-1">Rute</th>
+            </tr>
+            <tr>
+                <td class="border border-gray-400 px-2 py-1">1</td>
+                <td class="border border-gray-400 px-2 py-1">TJ</td>
+                <td class="border border-gray-400 px-2 py-1">Transjakarta</td>
+                <td class="border border-gray-400 px-2 py-1">50</td>
+            </tr>
+            <tr>
+                <td class="border border-gray-400 px-2 py-1">2</td>
+                <td class="border border-gray-400 px-2 py-1">MRT</td>
+                <td class="border border-gray-400 px-2 py-1">Mass Rapid Transit</td>
+                <td class="border border-gray-400 px-2 py-1">2</td>
+            </tr>
+            <tr>
+                <td class="border border-gray-400 px-2 py-1">3</td>
+                <td class="border border-gray-400 px-2 py-1">LRT</td>
+                <td class="border border-gray-400 px-2 py-1">Light Rail Transit</td>
+                <td class="border border-gray-400 px-2 py-1">1</td>
+            </tr>
+            <tr>
+                <td class="border border-gray-400 px-2 py-1">4</td>
+                <td class="border border-gray-400 px-2 py-1">KRL</td>
+                <td class="border border-gray-400 px-2 py-1">Kereta Rel Listrik</td>
+                <td class="border border-gray-400 px-2 py-1">5</td>
+            </tr>
+        </table>
+    </div>
+
+    <hr class="mx-5">
+
+    <!-- About Section -->
+    <div class="p-5">
+        <h1 class="text-xl font-bold">About</h1>
+
+        <h2 class="font-bold mt-3 mb-1">Pendidikan</h2>
+        <p class="text-sm">Universitas : Universitas Gadjah Mada</p>
+        <p class="text-sm">Jurusan : Perencanaan Wilayah dan Kota</p>
+
+
+        <h2 class="font-bold mt-3 mb-1">Latar Belakang</h2>
+        <p class="text-sm">Nama : Moon</p>
+        <p class="text-sm">Domisili : Yogyakarta</p>
+
+        <h2 class="font-bold mt-3 mb-1">Kontak</h2>
+        <p class="text-sm">LinkedIn : Amanda Maika Mardjano</p>
+
+        <h2 class="font-bold mt-3 mb-2">Kirim Pesan</h2>
+        <form>
+            <p class="text-sm">Nama</p>
+            <input type="text" class="border border-gray-400 text-sm px-2 py-1 mb-2 block">
+            <p class="text-sm">No WA</p>
+            <input type="tel" class="border border-gray-400 text-sm px-2 py-1 mb-2 block">
+            <p class="text-sm">Komentar</p>
+            <textarea rows="3" cols="30" class="border border-gray-400 text-sm px-2 py-1 mb-2 block"></textarea>
+            <br>
+            <button type="submit" class="bg-blue-500 text-white px-4 py-1 text-sm">Kirim</button>
+        </form>
+    </div>
+
+    <hr class="mx-5">
+
+    <!-- Map Section -->
+    <div class="p-5">
+        <h1 class="text-xl font-bold">Maps</h1>
+
+        <h2 class="font-bold mt-3 mb-1">Filter</h2>
+        <ul class="text-sm list-disc pl-5 mb-3">
+            <li>TJ</li>
+            <li>MRT</li>
+            <li>LRT</li>
+            <li>KRL</li>
+        </ul>
+
+        <div id="map" class="w-full h-64 border border-gray-400"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-400 md:bg-blue-500 xl:bg-blue-700 text-white text-center text-xs p-3 mt-4">
+        v.1.0.0 © Copyright 2026
+    </footer>
+
+    <script>
+        var map = L.map('map').setView([-6.2088, 106.8456], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var stasiun = [
+            { nama: "Halte TJ Harmoni",  lat: -6.1666, lng: 106.8129 },
+            { nama: "MRT Lebak Bulus",   lat: -6.2895, lng: 106.7742 },
+            { nama: "MRT Bundaran HI",   lat: -6.1951, lng: 106.8228 },
+            { nama: "LRT Kelapa Gading", lat: -6.1573, lng: 106.9009 },
+            { nama: "KRL Gambir",        lat: -6.1762, lng: 106.8317 },
+        ];
+
+        stasiun.forEach(function(s) {
+            L.marker([s.lat, s.lng]).addTo(map).bindPopup(s.nama);
+        });
+    </script>
+
+</body>
+</html>
